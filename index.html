@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Side Quests</title>
+<meta name="description" content="Real-life side quests for two: post errands on a live map, complete them with photo proof, earn hearts.">
+<meta name="theme-color" content="#16141d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" class="boot"><div class="brand big">SIDE<span>QUESTS</span></div></div>
+
+<!-- signed out -->
+<section id="auth" class="screen" hidden>
+  <div class="brand big">SIDE<br><span>QUESTS</span></div>
+  <p class="mut">Real-life missions for two. She posts the quest, you get the hearts.</p>
+  <form id="authForm" class="box">
+    <h2 id="authTitle">SIGN IN</h2>
+    <label id="nameRow" hidden>Your name<input id="aName" maxlength="16" placeholder="Rayven" autocomplete="nickname"></label>
+    <label>Email<input id="aEmail" type="email" required autocomplete="email" placeholder="you@email.com"></label>
+    <label>Password<input id="aPw" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+    <p id="authMsg" class="warn"></p>
+    <button class="btn pink" id="authBtn">Start game</button>
+    <button type="button" class="link" id="authSwitch">New here? Create an account</button>
+  </form>
+</section>
+
+<!-- signed in, not paired -->
+<section id="pair" class="screen" hidden>
+  <h1 id="pairHi">HEY PLAYER</h1>
+  <p class="mut">Link up with your partner. One of you starts the game, the other joins with the invite code.</p>
+  <div class="box">
+    <h2 class="pinkT">START A NEW GAME</h2>
+    <p class="mut">Pick your side. Your partner gets the other one.</p>
+    <button class="btn pink" data-create="giver">I give the quests</button>
+    <button class="btn cyan" data-create="player">I do the quests</button>
+  </div>
+  <form class="box" id="joinForm">
+    <h2 class="cyanT">JOIN WITH A CODE</h2>
+    <input id="joinCode" maxlength="6" placeholder="ABC123" autocapitalize="characters" class="code">
+    <button class="btn ghost">Join game</button>
+  </form>
+  <p id="pairMsg" class="warn"></p>
+  <button class="link" data-signout>Sign out</button>
+</section>
+
+<!-- the game -->
+<section id="game" hidden>
+  <header class="hud">
+    <div class="row"><div class="brand">SIDE<span>QUESTS</span></div><div class="chip">❤ <b id="hHearts">0</b></div></div>
+    <div class="row"><strong id="hRank">Player · Rookie</strong><small id="hNext"></small></div>
+    <div class="bar"><div id="hBar"></div></div>
+  </header>
+
+  <main>
+    <div id="v-map" class="view">
+      <div id="map"></div>
+      <div id="banner" class="banner" hidden></div>
+      <div class="fabs">
+        <button class="fab" id="fitBtn" aria-label="Show all quests">⤢</button>
+        <button class="fab" id="meBtn" aria-label="My location">◎</button>
+      </div>
+      <div id="placing" class="placing" hidden>
+        <div class="crosspin"><span>📍</span></div>
+        <div class="placebar"><span id="placeLbl">Move the map to place the quest</span>
+          <div class="row"><button class="btn ghost" id="placeCancel">Cancel</button><button class="btn pink" id="placeOk">Set location here</button></div>
+        </div>
+      </div>
+      <div id="mapBottom" class="mapbottom"></div>
+    </div>
+    <div id="v-quests" class="view scroll" hidden></div>
+    <div id="v-rewards" class="view scroll" hidden></div>
+    <div id="v-profile" class="view scroll" hidden></div>
+  </main>
+
+  <nav class="tabs">
+    <a href="#map" data-tab="map"><i>🗺️</i>Map</a>
+    <a href="#quests" data-tab="quests"><i>📜</i>Quests<em id="badge" hidden></em></a>
+    <a href="#rewards" data-tab="rewards"><i>🎁</i>Rewards</a>
+    <a href="#profile" data-tab="profile"><i>💗</i>Profile</a>
+  </nav>
+</section>
+
+<!-- sheets -->
+<div id="sheet" class="sheet" hidden><div class="sheetIn"><button class="x" data-close aria-label="Close">✕</button><div id="sheetBody"></div></div></div>
+<div id="passed" class="passed" hidden><div><h1>MISSION<br>PASSED</h1><p id="passedT"></p><b id="passedH"></b><br><button class="btn pink" id="passedOk">Continue</button></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

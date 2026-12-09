@@ -1,0 +1,16 @@
+{
+  "name": "Side Quests",
+  "short_name": "Side Quests",
+  "description": "Real-life side quests for two.",
+  "start_url": "./#map",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0b12",
+  "theme_color": "#16141d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
